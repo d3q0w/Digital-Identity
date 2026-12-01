@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blockchain ID System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Blockchain ID Card System</h1>
+      <p class="warning">Test network demo. All saved data is public: use made-up details only.</p>
+      <p id="status" role="status"></p>
+
+      <div class="form-container">
+        <h2>Card Details</h2>
+        <input type="text" id="name" placeholder="Full Name" />
+        <label for="dob">Date of birth</label>
+        <input type="date" id="dob" />
+        <input type="text" id="nationality" placeholder="Nationality" />
+        <input type="text" id="gender" placeholder="Gender" />
+        <input type="text" id="address" placeholder="Address" />
+        <button onclick="registerID()">Register New ID</button>
+      </div>
+
+      <div class="form-container">
+        <h2>Manage ID</h2>
+        <button onclick="showMyIDs()">My IDs</button>
+        <p id="myIds"></p>
+        <input type="text" id="manageId" placeholder="ID number" oninput="clearCard()" />
+        <button onclick="viewCard()">View</button>
+        <button onclick="updateCard()">Update</button>
+        <button onclick="deactivateCard()">Deactivate</button>
+        <p id="cardDetails"></p>
+      </div>
+
+      <div class="form-container">
+        <h2>Verify ID</h2>
+        <input type="text" id="verifyIdNumber" placeholder="Enter ID Number" />
+        <button onclick="verifyID()">Verify</button>
+        <p id="verificationResult"></p>
+      </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/web3/1.7.4/web3.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
